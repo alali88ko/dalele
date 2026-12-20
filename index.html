@@ -1,566 +1,974 @@
+
 <!DOCTYPE html>
 <html lang="ar" dir="rtl">
 <head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=1280, user-scalable=no" />
-  <meta name="theme-color" content="#1e3a8a" />
-  <title>دليلي | منصة طلاب البكالوريا السورية</title>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>إنستا فيو — تصفّح انستغرام وتحميل الفيديوهات بأمان</title>
+<meta name="description" content="أداة عربية مجانية لتصفح انستغرام بشكل مجهول وتحميل الفيديوهات والصور من المنشورات العامة بسهولة وبدون تسجيل دخول.">
+<style>
+:root{
+  --bg:#0b0b14;
+  --bg2:#121222;
+  --card:rgba(255,255,255,.045);
+  --card-border:rgba(255,255,255,.09);
+  --text:#f2f2f8;
+  --muted:#a8a8c0;
+  --brand1:#833ab4;
+  --brand2:#fd1d1d;
+  --brand3:#fcb045;
+  --grad:linear-gradient(135deg,#833ab4 0%,#fd1d1d 55%,#fcb045 100%);
+  --ok:#2ecc71;
+  --err:#ff5c6c;
+  --radius:16px;
+}
+*{margin:0;padding:0;box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{
+  font-family:'Tajawal','Cairo','Segoe UI',Tahoma,Arial,sans-serif;
+  background:var(--bg);
+  color:var(--text);
+  line-height:1.7;
+  min-height:100vh;
+  overflow-x:hidden;
+}
+body::before{
+  content:"";
+  position:fixed;inset:0;z-index:-1;
+  background:
+    radial-gradient(900px 500px at 85% -10%,rgba(131,58,180,.22),transparent 60%),
+    radial-gradient(800px 500px at 10% 0%,rgba(253,29,29,.13),transparent 55%),
+    radial-gradient(700px 600px at 50% 110%,rgba(252,176,69,.10),transparent 60%),
+    var(--bg);
+}
+img,video,iframe{max-width:100%}
+a{color:#c99bff}
+.container{width:min(1080px,100% - 2.5rem);margin-inline:auto}
 
-  <link rel="preconnect" href="https://fonts.googleapis.com" />
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@300;400;500;600;700;800;900&family=Tajawal:wght@400;500;700;800&display=swap" rel="stylesheet" />
-  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css" />
-  <script src="https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.min.js"></script>
+/* ===== Header ===== */
+header{
+  position:sticky;top:0;z-index:50;
+  background:rgba(11,11,20,.75);
+  backdrop-filter:blur(14px);
+  border-bottom:1px solid var(--card-border);
+}
+.nav{display:flex;align-items:center;justify-content:space-between;gap:1rem;padding:.8rem 0}
+.logo{display:flex;align-items:center;gap:.6rem;font-weight:800;font-size:1.25rem;color:var(--text);text-decoration:none}
+.logo-badge{
+  width:42px;height:42px;border-radius:12px;background:var(--grad);
+  display:grid;place-items:center;flex-shrink:0;
+  box-shadow:0 4px 18px rgba(253,29,29,.35);
+}
+.logo-badge svg{width:24px;height:24px}
+.nav-links{display:flex;gap:1.5rem;list-style:none}
+.nav-links a{color:var(--muted);text-decoration:none;font-size:.95rem;transition:color .2s}
+.nav-links a:hover{color:var(--text)}
+@media(max-width:760px){.nav-links{display:none}}
 
-  <style>
-    :root {
-      --primary: #1e3a8a; --primary-light: #3b5bdb; --primary-dark: #172554;
-      --accent: #f59e0b; --accent-light: #fbbf24;
-      --bg: #f8fafc; --bg-alt: #eef2f7; --card: #ffffff;
-      --text: #0f172a; --text-soft: #475569; --text-muted: #94a3b8;
-      --border: #e2e8f0; --success: #10b981; --danger: #ef4444;
-      --shadow: 0 6px 24px rgba(15,23,42,0.08);
-      --shadow-lg: 0 18px 50px rgba(15,23,42,0.12);
-      --radius: 16px; --radius-lg: 24px;
-    }
-    * { margin:0; padding:0; box-sizing:border-box; }
-    html { scroll-behavior:smooth; }
-    body { font-family:'Cairo','Tajawal',sans-serif; background:var(--bg); color:var(--text); line-height:1.7; overflow-x:auto; }
-    a { color:inherit; text-decoration:none; }
-    button { font-family:inherit; cursor:pointer; border:none; }
-    ul { list-style:none; }
-    * { -webkit-user-select:none !important; -moz-user-select:none !important; user-select:none !important; -webkit-touch-callout:none !important; -webkit-tap-highlight-color:transparent !important; }
-    .container { width:100%; max-width:1200px; margin:0 auto; padding:0 20px; }
-    section { padding:80px 0; }
+/* ===== Hero ===== */
+.hero{padding:clamp(2.5rem,7vw,4.5rem) 0 1rem;text-align:center}
+.hero h1{
+  font-size:clamp(1.7rem,5.2vw,3rem);
+  font-weight:800;line-height:1.35;margin-bottom:1rem;
+}
+.hero h1 .grad-text{
+  background:var(--grad);
+  -webkit-background-clip:text;background-clip:text;
+  -webkit-text-fill-color:transparent;color:transparent;
+}
+.hero p.sub{color:var(--muted);font-size:clamp(1rem,2.5vw,1.15rem);max-width:640px;margin:0 auto 2rem}
 
-    .navbar { position:fixed; top:0; right:0; left:0; z-index:1000; background:rgba(255,255,255,0.92); backdrop-filter:blur(14px); border-bottom:1px solid var(--border); }
-    .nav-inner { display:flex; align-items:center; justify-content:space-between; height:72px; }
-    .logo { display:flex; align-items:center; gap:12px; font-weight:900; font-size:1.5rem; color:var(--primary); }
-    .logo-mark { width:44px; height:44px; border-radius:12px; background:linear-gradient(135deg,var(--primary),var(--primary-light)); display:grid; place-items:center; color:#fff; font-size:1.3rem; box-shadow:0 6px 16px rgba(30,58,138,0.35); }
-    .nav-links { display:flex; align-items:center; gap:8px; }
-    .nav-links a { padding:10px 16px; border-radius:10px; font-weight:600; color:var(--text-soft); transition:0.3s; }
-    .nav-links a:hover { background:var(--bg-alt); color:var(--primary); }
-    .nav-cta { background:linear-gradient(135deg,var(--primary),var(--primary-light)); color:#fff !important; padding:10px 20px !important; border-radius:12px; }
+/* URL input card */
+.downloader-card{
+  background:var(--card);
+  border:1px solid var(--card-border);
+  border-radius:var(--radius);
+  padding:clamp(1.1rem,3vw,1.8rem);
+  backdrop-filter:blur(8px);
+  max-width:760px;margin:0 auto;
+  box-shadow:0 18px 50px rgba(0,0,0,.45);
+}
+.input-row{display:flex;gap:.7rem;flex-wrap:wrap}
+#urlInput{
+  flex:1;min-width:220px;
+  background:rgba(0,0,0,.35);
+  border:1px solid rgba(255,255,255,.14);
+  border-radius:12px;
+  color:var(--text);
+  font-family:inherit;font-size:1rem;
+  padding:.9rem 1.1rem;
+  direction:ltr;text-align:left;
+  transition:border-color .2s, box-shadow .2s;
+}
+#urlInput::placeholder{color:#6d6d88}
+#urlInput:focus{outline:none;border-color:#b06ae0;box-shadow:0 0 0 3px rgba(131,58,180,.25)}
+.btn{
+  border:none;cursor:pointer;font-family:inherit;font-weight:700;
+  border-radius:12px;padding:.9rem 1.4rem;font-size:1rem;
+  display:inline-flex;align-items:center;gap:.5rem;justify-content:center;
+  transition:transform .15s, filter .2s, opacity .2s;
+  text-decoration:none;color:#fff;
+}
+.btn:active{transform:scale(.97)}
+.btn svg{width:19px;height:19px;flex-shrink:0}
+.btn-grad{background:var(--grad);box-shadow:0 6px 20px rgba(253,29,29,.35)}
+.btn-grad:hover{filter:brightness(1.12)}
+.btn-ghost{background:rgba(255,255,255,.07);border:1px solid var(--card-border)}
+.btn-ghost:hover{background:rgba(255,255,255,.12)}
+.btn:disabled{opacity:.55;cursor:not-allowed}
+.hint{color:#7d7d9a;font-size:.85rem;margin-top:.9rem;text-align:center}
+.hint code{background:rgba(255,255,255,.07);padding:.1rem .45rem;border-radius:6px;direction:ltr;display:inline-block;font-size:.8rem}
+.badges{display:flex;gap:.6rem;flex-wrap:wrap;justify-content:center;margin-top:1.4rem}
+.badge{
+  display:inline-flex;align-items:center;gap:.4rem;
+  background:rgba(255,255,255,.05);border:1px solid var(--card-border);
+  padding:.35rem .85rem;border-radius:999px;font-size:.85rem;color:var(--muted);
+}
+.badge svg{width:15px;height:15px;color:var(--ok)}
 
-    .hero { position:relative; padding:140px 0 90px; background:radial-gradient(1200px 500px at 80% -10%,rgba(245,158,11,0.18),transparent 60%),radial-gradient(1000px 600px at 10% 10%,rgba(59,130,246,0.22),transparent 55%),linear-gradient(160deg,#0f172a 0%,#172554 45%,#1e3a8a 100%); color:#fff; overflow:hidden; }
-    .hero-grid { position:relative; display:grid; grid-template-columns:1.15fr 0.85fr; gap:50px; align-items:center; }
-    .hero-badge { display:inline-flex; align-items:center; gap:8px; background:rgba(245,158,11,0.16); border:1px solid rgba(245,158,11,0.35); color:var(--accent-light); padding:8px 16px; border-radius:100px; font-size:0.88rem; font-weight:700; margin-bottom:24px; }
-    .hero-badge .dot { width:8px; height:8px; background:var(--accent-light); border-radius:50%; animation:pulse 2s infinite; }
-    @keyframes pulse { 0%{box-shadow:0 0 0 0 rgba(251,191,36,0.7);} 70%{box-shadow:0 0 0 10px rgba(251,191,36,0);} 100%{box-shadow:0 0 0 0 rgba(251,191,36,0);} }
-    .hero h1 { font-size:3.2rem; font-weight:900; line-height:1.2; margin-bottom:18px; }
-    .hero h1 .highlight { background:linear-gradient(120deg,var(--accent-light),#fcd34d); -webkit-background-clip:text; background-clip:text; color:transparent; }
-    .hero p { font-size:1.1rem; color:rgba(255,255,255,0.82); max-width:560px; margin-bottom:32px; }
-    .hero-actions { display:flex; gap:14px; }
-    .btn { display:inline-flex; align-items:center; gap:10px; padding:14px 26px; border-radius:12px; font-weight:700; font-size:1rem; transition:0.3s; }
-    .btn-primary { background:linear-gradient(135deg,var(--accent),var(--accent-light)); color:#1f2937; box-shadow:0 10px 26px rgba(245,158,11,0.35); }
-    .btn-primary:hover { transform:translateY(-3px); }
-    .btn-ghost { background:rgba(255,255,255,0.08); color:#fff; border:1px solid rgba(255,255,255,0.22); }
-    .btn-ghost:hover { background:rgba(255,255,255,0.16); transform:translateY(-3px); }
+/* ===== Progress panel ===== */
+.panel{
+  max-width:760px;margin:1.4rem auto 0;
+  background:var(--card);border:1px solid var(--card-border);
+  border-radius:var(--radius);padding:1.3rem 1.4rem;
+  text-align:right;
+  animation:fadeUp .3s ease;
+}
+.panel h3{font-size:1.05rem;margin-bottom:.8rem;display:flex;align-items:center;gap:.5rem}
+.panel h3 svg{width:20px;height:20px;color:#b06ae0}
+#logList{list-style:none}
+#logList li{
+  display:flex;align-items:flex-start;gap:.6rem;
+  padding:.4rem 0;color:var(--muted);font-size:.95rem;
+}
+.log-icon{
+  width:20px;height:20px;border-radius:50%;flex-shrink:0;margin-top:.2rem;
+  display:grid;place-items:center;font-size:.7rem;
+  background:rgba(255,255,255,.1);color:var(--muted);
+}
+.log-icon.spin{border:2px solid rgba(255,255,255,.15);border-top-color:#b06ae0;animation:spin .8s linear infinite;background:transparent}
+.log-icon.ok{background:rgba(46,204,113,.18);color:var(--ok)}
+.log-icon.err{background:rgba(255,92,108,.18);color:var(--err)}
+@keyframes spin{to{transform:rotate(360deg)}}
+@keyframes fadeUp{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
 
-    .countdown-card { background:rgba(255,255,255,0.06); border:1px solid rgba(255,255,255,0.14); backdrop-filter:blur(14px); border-radius:var(--radius-lg); padding:32px; box-shadow:var(--shadow-lg); }
-    .countdown-head { display:flex; align-items:center; justify-content:space-between; margin-bottom:24px; }
-    .countdown-head h3 { font-size:1.15rem; font-weight:800; }
-    .countdown-head .tag { background:rgba(239,68,68,0.18); color:#fecaca; padding:4px 12px; border-radius:100px; font-size:0.78rem; font-weight:700; }
-    .countdown { display:grid; grid-template-columns:repeat(4,1fr); gap:12px; }
-    .cd-unit { background:rgba(255,255,255,0.08); border:1px solid rgba(255,255,255,0.1); border-radius:var(--radius); padding:18px 8px; text-align:center; transition:0.3s; }
-    .cd-unit:hover { background:rgba(245,158,11,0.12); border-color:rgba(245,158,11,0.4); }
-    .cd-num { font-size:2.4rem; font-weight:900; color:#fff; line-height:1; margin-bottom:6px; font-variant-numeric:tabular-nums; }
-    .cd-label { font-size:0.82rem; color:rgba(255,255,255,0.7); font-weight:600; }
-    .exam-date { margin-top:20px; padding-top:18px; border-top:1px solid rgba(255,255,255,0.1); display:flex; align-items:center; gap:10px; font-size:0.92rem; color:rgba(255,255,255,0.78); }
-    .exam-date i { color:var(--accent-light); }
+/* ===== Result panel ===== */
+.result-head{display:flex;gap:1rem;flex-wrap:wrap;align-items:flex-start}
+.result-thumb{
+  width:180px;border-radius:12px;overflow:hidden;flex-shrink:0;
+  border:1px solid var(--card-border);background:#000;position:relative;
+}
+.result-thumb img{display:block;width:100%;height:100%;object-fit:cover;aspect-ratio:1}
+.result-thumb .play-overlay{
+  position:absolute;inset:0;display:grid;place-items:center;
+  background:rgba(0,0,0,.35);color:#fff;
+}
+.play-overlay svg{width:44px;height:44px;filter:drop-shadow(0 2px 8px rgba(0,0,0,.6))}
+.result-meta{flex:1;min-width:220px}
+.result-meta .kind{
+  display:inline-flex;align-items:center;gap:.35rem;
+  font-size:.8rem;background:rgba(131,58,180,.25);color:#d9b3ff;
+  border:1px solid rgba(131,58,180,.4);
+  padding:.2rem .7rem;border-radius:999px;margin-bottom:.5rem;
+}
+.result-meta .caption{
+  color:var(--muted);font-size:.92rem;margin-bottom:.8rem;
+  display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden;
+  max-width:520px;
+}
+.result-actions{display:flex;gap:.6rem;flex-wrap:wrap}
+.carousel-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:.8rem;margin-top:1.1rem}
+.carousel-item{
+  border:1px solid var(--card-border);border-radius:12px;overflow:hidden;
+  background:rgba(0,0,0,.3);position:relative;
+}
+.carousel-item img{display:block;width:100%;aspect-ratio:1;object-fit:cover}
+.carousel-item .dl-mini{
+  position:absolute;bottom:.5rem;left:.5rem;right:.5rem;
+  background:rgba(0,0,0,.65);backdrop-filter:blur(4px);
+  border:1px solid rgba(255,255,255,.18);border-radius:9px;
+  color:#fff;font-family:inherit;font-size:.8rem;font-weight:700;
+  padding:.45rem;cursor:pointer;width:calc(100% - 1rem);
+  display:flex;align-items:center;justify-content:center;gap:.3rem;
+}
+.carousel-item .dl-mini:hover{background:rgba(131,58,180,.75)}
+.carousel-item .dl-mini svg{width:14px;height:14px}
+.carousel-item .is-video{
+  position:absolute;top:.5rem;right:.5rem;
+  background:rgba(0,0,0,.6);border-radius:7px;padding:.15rem .45rem;
+  font-size:.7rem;display:flex;align-items:center;gap:.25rem;color:#fff;
+}
+.carousel-item .is-video svg{width:12px;height:12px}
+.result-note{
+  margin-top:1rem;font-size:.85rem;color:#8f8fae;
+  background:rgba(255,255,255,.04);border:1px dashed var(--card-border);
+  border-radius:10px;padding:.7rem .9rem;
+}
 
-    .section-head { text-align:center; max-width:680px; margin:0 auto 50px; }
-    .section-eyebrow { display:inline-flex; align-items:center; gap:8px; background:rgba(30,58,138,0.08); color:var(--primary); padding:6px 14px; border-radius:100px; font-size:0.85rem; font-weight:700; margin-bottom:16px; }
-    .section-head h2 { font-size:2.4rem; font-weight:900; color:var(--text); margin-bottom:14px; }
-    .section-head p { color:var(--text-soft); font-size:1.05rem; }
+/* ===== Error panel ===== */
+.error-panel{border-color:rgba(255,92,108,.35)}
+.error-panel h3{color:var(--err)}
+.error-panel h3 svg{color:var(--err)}
+.error-panel ul{margin:.6rem 1.4rem 0 0;color:var(--muted);font-size:.95rem}
+.error-panel li{margin:.3rem 0}
 
-    .books { background:var(--bg); }
-    .books-grid { display:grid; grid-template-columns:repeat(auto-fill,minmax(320px,1fr)); gap:24px; max-width:420px; margin:0 auto; }
-    .book-card { background:var(--card); border:1px solid var(--border); border-radius:var(--radius); overflow:hidden; transition:0.3s; display:flex; flex-direction:column; }
-    .book-card:hover { transform:translateY(-6px); box-shadow:var(--shadow-lg); border-color:var(--primary-light); }
-    .book-cover { aspect-ratio:3/4; background:linear-gradient(135deg,#7c2d12,#f97316); position:relative; display:grid; place-items:center; color:#fff; overflow:hidden; }
-    .book-cover::before { content:""; position:absolute; inset:0; background:radial-gradient(circle at 30% 20%,rgba(255,255,255,0.2),transparent 50%),radial-gradient(circle at 80% 80%,rgba(245,158,11,0.3),transparent 55%); }
-    .book-cover i { font-size:3.5rem; position:relative; z-index:1; opacity:0.85; }
-    .book-cover .subject-name { position:relative; z-index:1; font-size:1.4rem; font-weight:800; margin-top:12px; }
-    .book-cover .stream-tag { position:absolute; top:12px; right:12px; background:rgba(255,255,255,0.22); backdrop-filter:blur(6px); padding:4px 10px; border-radius:100px; font-size:0.72rem; font-weight:700; z-index:2; }
-    .book-body { padding:20px; display:flex; flex-direction:column; gap:14px; flex:1; }
-    .book-title { font-size:1.15rem; font-weight:800; color:var(--text); }
-    .book-meta { display:flex; align-items:center; gap:14px; font-size:0.85rem; color:var(--text-muted); }
-    .book-meta span { display:inline-flex; align-items:center; gap:5px; }
+/* ===== Sections ===== */
+section{padding:clamp(2.5rem,6vw,4.5rem) 0}
+.section-title{text-align:center;margin-bottom:2.2rem}
+.section-title h2{font-size:clamp(1.4rem,4vw,2.1rem);font-weight:800;margin-bottom:.5rem}
+.section-title p{color:var(--muted);max-width:560px;margin:0 auto}
+.features-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:1.1rem}
+.feature{
+  background:var(--card);border:1px solid var(--card-border);
+  border-radius:var(--radius);padding:1.5rem 1.4rem;
+  transition:transform .25s, border-color .25s;
+}
+.feature:hover{transform:translateY(-4px);border-color:rgba(131,58,180,.5)}
+.feature .f-icon{
+  width:48px;height:48px;border-radius:13px;background:var(--grad);
+  display:grid;place-items:center;margin-bottom:1rem;
+  box-shadow:0 6px 18px rgba(253,29,29,.25);
+}
+.feature .f-icon svg{width:24px;height:24px;color:#fff}
+.feature h3{font-size:1.05rem;margin-bottom:.45rem}
+.feature p{color:var(--muted);font-size:.92rem}
 
-    .download-area { margin-top:auto; display:flex; flex-direction:column; gap:10px; }
-    .download-btn { position:relative; overflow:hidden; background:var(--primary); color:#fff; padding:14px; border-radius:12px; font-weight:700; font-size:0.95rem; display:flex; align-items:center; justify-content:center; gap:8px; transition:0.3s; width:100%; }
-    .download-btn:hover { background:var(--primary-dark); }
-    .download-btn:disabled { cursor:wait; }
-    .progress-fill { position:absolute; top:0; right:0; height:100%; width:0%; background:var(--success); transition:width 0.3s ease; opacity:0.3; }
-    .btn-text { position:relative; z-index:1; display:inline-flex; align-items:center; gap:8px; }
-    .open-btn { background:var(--success); color:#fff; padding:14px; border-radius:12px; font-weight:700; font-size:0.95rem; display:flex; align-items:center; justify-content:center; gap:8px; transition:0.3s; width:100%; }
-    .open-btn:hover { background:#0ca678; transform:translateY(-2px); }
-    .status-badge { display:flex; align-items:center; justify-content:center; gap:6px; padding:10px; border-radius:8px; font-size:0.82rem; font-weight:700; background:rgba(16,185,129,0.1); color:var(--success); }
-    .status-badge.error { background:rgba(239,68,68,0.1); color:var(--danger); }
+.steps{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:1.1rem;counter-reset:step}
+.step{
+  background:var(--card);border:1px solid var(--card-border);
+  border-radius:var(--radius);padding:1.6rem 1.4rem;position:relative;
+}
+.step .num{
+  width:38px;height:38px;border-radius:50%;
+  background:var(--grad);font-weight:800;font-size:1.05rem;
+  display:grid;place-items:center;margin-bottom:.9rem;
+}
+.step h3{font-size:1.02rem;margin-bottom:.4rem}
+.step p{color:var(--muted);font-size:.92rem}
 
-    .pdf-modal { position:fixed; inset:0; background:rgba(0,0,0,0.95); z-index:9999; display:none; flex-direction:column; }
-    .pdf-modal.active { display:flex; }
-    .pdf-toolbar { display:flex; align-items:center; justify-content:space-between; padding:12px 20px; background:#1e293b; color:#fff; flex-shrink:0; }
-    .pdf-title { display:flex; align-items:center; gap:10px; font-weight:700; font-size:1rem; }
-    .pdf-controls { display:flex; align-items:center; gap:8px; }
-    .pdf-btn { background:rgba(255,255,255,0.1); color:#fff; width:38px; height:38px; border-radius:8px; display:grid; place-items:center; transition:0.2s; }
-    .pdf-btn:hover { background:rgba(255,255,255,0.2); }
-    .pdf-btn:disabled { opacity:0.4; cursor:not-allowed; }
-    .pdf-page-info { color:rgba(255,255,255,0.7); font-size:0.9rem; font-weight:600; padding:0 12px; min-width:70px; text-align:center; }
-    .pdf-close { background:var(--danger); color:#fff; width:38px; height:38px; border-radius:8px; display:grid; place-items:center; font-size:1.1rem; }
-    .pdf-container { flex:1; overflow:auto; display:flex; flex-direction:column; align-items:center; padding:16px; gap:8px; background:#334155; }
-    .pdf-container canvas { box-shadow:0 4px 20px rgba(0,0,0,0.4); max-width:100%; }
-    .pdf-loading { position:absolute; inset:0; display:grid; place-items:center; color:#fff; font-size:1.1rem; gap:16px; }
-    .pdf-loading i { font-size:2.5rem; color:var(--accent-light); }
+/* FAQ */
+.faq{max-width:760px;margin:0 auto;display:grid;gap:.8rem}
+details{
+  background:var(--card);border:1px solid var(--card-border);
+  border-radius:14px;padding:1.05rem 1.3rem;
+}
+details[open]{border-color:rgba(131,58,180,.5)}
+summary{cursor:pointer;font-weight:700;font-size:1rem;list-style:none;display:flex;align-items:center;justify-content:space-between;gap:1rem}
+summary::-webkit-details-marker{display:none}
+summary::after{content:"+";font-size:1.4rem;color:#b06ae0;transition:transform .25s;flex-shrink:0}
+details[open] summary::after{transform:rotate(45deg)}
+details p{color:var(--muted);font-size:.95rem;margin-top:.7rem}
 
-    .custom-toast { position:fixed; bottom:30px; left:50%; transform:translateX(-50%) translateY(100px); background:#1e293b; color:#fff; padding:14px 24px; border-radius:12px; box-shadow:0 10px 30px rgba(0,0,0,0.3); display:flex; align-items:center; gap:10px; font-weight:600; z-index:10000; opacity:0; transition:all 0.3s ease; max-width:90vw; font-size:0.95rem; }
-    .custom-toast.show { opacity:1; transform:translateX(-50%) translateY(0); }
-    .custom-toast.error { background:#dc2626; }
-    .custom-toast.success { background:#059669; }
+/* Privacy strip */
+.privacy-strip{
+  background:linear-gradient(135deg,rgba(131,58,180,.16),rgba(253,29,29,.10));
+  border:1px solid rgba(131,58,180,.35);
+  border-radius:var(--radius);
+  padding:clamp(1.4rem,4vw,2.4rem);
+  display:flex;gap:1.4rem;align-items:flex-start;flex-wrap:wrap;
+}
+.privacy-strip .f-icon{
+  width:56px;height:56px;border-radius:15px;background:var(--grad);
+  display:grid;place-items:center;flex-shrink:0;
+}
+.privacy-strip .f-icon svg{width:28px;height:28px;color:#fff}
+.privacy-strip h2{font-size:1.3rem;margin-bottom:.5rem}
+.privacy-strip p{color:var(--muted);font-size:.95rem;max-width:700px}
 
-    .questions { background:linear-gradient(180deg,#fff,var(--bg-alt)); }
-    .q-grid { display:grid; grid-template-columns:repeat(auto-fill,minmax(280px,1fr)); gap:22px; }
-    .q-card { background:var(--card); border:1px solid var(--border); border-radius:var(--radius); overflow:hidden; transition:0.3s; display:flex; flex-direction:column; }
-    .q-card:hover { transform:translateY(-4px); box-shadow:var(--shadow); }
-    .q-thumb { aspect-ratio:16/10; background:linear-gradient(135deg,#f1f5f9,#e2e8f0); display:grid; place-items:center; position:relative; overflow:hidden; border-bottom:1px solid var(--border); }
-    .q-thumb .placeholder { text-align:center; color:var(--text-muted); }
-    .q-thumb .placeholder i { font-size:2.4rem; margin-bottom:8px; display:block; }
-    .q-thumb .placeholder span { font-size:0.85rem; font-weight:600; }
-    .q-year { position:absolute; top:10px; right:10px; background:var(--accent); color:#1f2937; padding:4px 10px; border-radius:8px; font-size:0.78rem; font-weight:800; }
-    .q-body { padding:18px; display:flex; flex-direction:column; gap:10px; flex:1; }
-    .q-subject { display:inline-flex; align-items:center; gap:6px; font-size:0.8rem; font-weight:700; color:var(--primary); background:rgba(30,58,138,0.08); padding:4px 10px; border-radius:6px; width:fit-content; }
-    .q-title { font-size:1.05rem; font-weight:800; color:var(--text); }
-    .q-meta { display:flex; gap:14px; font-size:0.82rem; color:var(--text-muted); margin-top:auto; padding-top:10px; border-top:1px dashed var(--border); }
-    .q-meta span { display:inline-flex; align-items:center; gap:5px; }
+/* Footer */
+footer{
+  border-top:1px solid var(--card-border);
+  padding:2rem 0 2.5rem;margin-top:2rem;
+  color:#7d7d9a;font-size:.88rem;text-align:center;
+}
+footer .foot-links{display:flex;gap:1.2rem;justify-content:center;flex-wrap:wrap;margin-bottom:1rem}
+footer a{color:#a8a8c0;text-decoration:none}
+footer a:hover{color:#fff}
+.disclaimer{
+  max-width:640px;margin:0.8rem auto 0;font-size:.8rem;color:#66668a;line-height:1.8;
+}
 
-    footer { background:var(--primary-dark); color:rgba(255,255,255,0.78); padding:60px 0 0; }
-    .footer-grid { display:grid; grid-template-columns:1.5fr 1fr 1fr; gap:40px; margin-bottom:40px; }
-    .footer-brand .logo { color:#fff; margin-bottom:16px; }
-    .footer-brand p { color:rgba(255,255,255,0.65); font-size:0.95rem; }
-    .footer-col h4 { color:#fff; font-size:1.05rem; font-weight:800; margin-bottom:16px; }
-    .footer-col ul li { margin-bottom:10px; }
-    .footer-col ul li a { color:rgba(255,255,255,0.65); transition:0.3s; font-size:0.94rem; }
-    .footer-col ul li a:hover { color:var(--accent-light); padding-right:4px; }
-    .social { display:flex; gap:10px; margin-top:18px; }
-    .social a { width:40px; height:40px; border-radius:10px; background:rgba(255,255,255,0.08); display:grid; place-items:center; color:#fff; transition:0.3s; }
-    .social a:hover { background:var(--accent); color:#1f2937; }
-    .footer-bottom { border-top:1px solid rgba(255,255,255,0.1); padding:20px 0; text-align:center; font-size:0.88rem; color:rgba(255,255,255,0.55); }
-    .footer-bottom strong { color:var(--accent-light); }
-  </style>
+/* ===== Preview modal ===== */
+.modal{
+  position:fixed;inset:0;z-index:100;display:none;
+  background:rgba(5,5,12,.82);backdrop-filter:blur(6px);
+  padding:1rem;
+}
+.modal.open{display:grid;place-items:center}
+.modal-box{
+  background:var(--bg2);border:1px solid var(--card-border);
+  border-radius:18px;max-width:520px;width:100%;
+  max-height:92vh;display:flex;flex-direction:column;overflow:hidden;
+  animation:fadeUp .25s ease;
+}
+.modal-head{
+  display:flex;align-items:center;justify-content:space-between;
+  padding:1rem 1.2rem;border-bottom:1px solid var(--card-border);
+}
+.modal-head h3{font-size:1.02rem}
+.modal-close{
+  background:rgba(255,255,255,.08);border:none;color:#fff;
+  width:34px;height:34px;border-radius:9px;cursor:pointer;font-size:1.1rem;
+}
+.modal-close:hover{background:rgba(255,92,108,.3)}
+.modal-body{padding:1rem;overflow:auto;-webkit-overflow-scrolling:touch}
+#previewFrame{
+  width:100%;height:560px;border:1px solid var(--card-border);
+  border-radius:12px;background:#fff;
+}
+.modal-note{font-size:.8rem;color:#8f8fae;margin-top:.8rem;text-align:center}
+
+/* Toast */
+#toast{
+  position:fixed;bottom:1.4rem;right:50%;transform:translateX(50%) translateY(20px);
+  background:#1d1d33;border:1px solid var(--card-border);color:#fff;
+  padding:.75rem 1.3rem;border-radius:12px;font-size:.92rem;z-index:200;
+  opacity:0;pointer-events:none;transition:opacity .3s, transform .3s;
+  box-shadow:0 10px 30px rgba(0,0,0,.5);max-width:90vw;text-align:center;
+}
+#toast.show{opacity:1;transform:translateX(50%) translateY(0)}
+#toast.ok{border-color:rgba(46,204,113,.5)}
+#toast.err{border-color:rgba(255,92,108,.5)}
+.hidden{display:none!important}
+.shake{animation:shake .35s}
+@keyframes shake{0%,100%{transform:none}25%{transform:translateX(6px)}75%{transform:translateX(-6px)}}
+:focus-visible{outline:2px solid #b06ae0;outline-offset:2px;border-radius:6px}
+.skip-link{
+  position:absolute;top:-60px;right:1rem;z-index:300;
+  background:var(--grad);color:#fff;font-weight:700;
+  padding:.6rem 1.2rem;border-radius:10px;text-decoration:none;
+  transition:top .2s;
+}
+.skip-link:focus{top:.6rem}
+</style>
 </head>
 <body>
+<a href="#downloader" class="skip-link">تجاوز إلى أداة التحميل</a>
+<header>
+  <div class="container nav">
+    <a class="logo" href="#" aria-label="إنستا فيو الصفحة الرئيسية">
+      <span class="logo-badge" aria-hidden="true">
+        <svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="2" width="20" height="20" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="1.2" fill="#fff" stroke="none"/></svg>
+      </span>
+      إنستا فيو
+    </a>
+    <ul class="nav-links">
+      <li><a href="#downloader">أداة التحميل</a></li>
+      <li><a href="#features">المميزات</a></li>
+      <li><a href="#steps">طريقة الاستخدام</a></li>
+      <li><a href="#privacy">الخصوصية</a></li>
+      <li><a href="#faq">الأسئلة الشائعة</a></li>
+    </ul>
+  </div>
+</header>
 
-  <nav class="navbar">
-    <div class="container nav-inner">
-      <a href="#home" class="logo">
-        <span class="logo-mark"><i class="fa-solid fa-book-open-reader"></i></span>
-        <span>دليلي</span>
-      </a>
-      <ul class="nav-links">
-        <li><a href="#home">الرئيسية</a></li>
-        <li><a href="#books">الكتب</a></li>
-        <li><a href="#questions">أسئلة الدورات</a></li>
-        <li><a href="#books" class="nav-cta">ابدأ التعلّم</a></li>
-      </ul>
-    </div>
-  </nav>
+<main>
+<!-- ===== Hero + downloader ===== -->
+<section class="hero" id="downloader">
+  <div class="container">
+    <h1>تصفّح انستغرام وحمّل الفيديوهات <span class="grad-text">بسهولة وأمان</span></h1>
+    <p class="sub">ألصق رابط أي منشور عام أو ريلز من انستغرام، وشاهد الفيديو وحمّله بجودته الأصلية — بدون تسجيل دخول، بدون برامج، وبدون تتبّع.</p>
 
-  <header class="hero" id="home">
-    <div class="container">
-      <div class="hero-grid">
-        <div>
-          <span class="hero-badge"><span class="dot"></span> منصة طلاب البكالوريا السورية</span>
-          <h1>رحلتك نحو <span class="highlight">التفوق في البكالوريا</span> تبدأ من هنا</h1>
-          <p>دليلك الشامل لكل مواد البكالوريا السورية: كتب PDF لكل المواد، أسئلة الدورات السابقة، ومؤقت تنازلي يذكّرك بامتحان 2027. كل ما تحتاجه في مكان واحد.</p>
-          <div class="hero-actions">
-            <a href="#books" class="btn btn-primary"><i class="fa-solid fa-book"></i> تصفّح الكتب</a>
-            <a href="#questions" class="btn btn-ghost"><i class="fa-solid fa-file-pen"></i> أسئلة الدورات</a>
-          </div>
-        </div>
-        <div class="countdown-card">
-          <div class="countdown-head">
-            <h3><i class="fa-solid fa-hourglass-half" style="color:var(--accent-light);margin-left:8px;"></i> الامتحان الوطني للبكالوريا</h3>
-            <span class="tag">2027</span>
-          </div>
-          <div class="countdown">
-            <div class="cd-unit"><div class="cd-num" id="cdDays">00</div><div class="cd-label">يوم</div></div>
-            <div class="cd-unit"><div class="cd-num" id="cdHours">00</div><div class="cd-label">ساعة</div></div>
-            <div class="cd-unit"><div class="cd-num" id="cdMinutes">00</div><div class="cd-label">دقيقة</div></div>
-            <div class="cd-unit"><div class="cd-num" id="cdSeconds">00</div><div class="cd-label">ثانية</div></div>
-          </div>
-          <div class="exam-date"><i class="fa-solid fa-calendar-day"></i><span>التاريخ التقريبي: 7 حزيران (يونيو) 2027</span></div>
-        </div>
+    <div class="downloader-card">
+      <div class="input-row">
+        <input id="urlInput" type="url" inputmode="url" spellcheck="false" autocomplete="off"
+               placeholder="https://www.instagram.com/p/..." aria-label="رابط المنشور أو الريلز"
+               dir="ltr">
+        <button class="btn btn-ghost" onclick="pasteFromClipboard()" title="لصق من الحافظة" aria-label="لصق الرابط من الحافظة">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="8" y="2" width="8" height="4" rx="1"/><path d="M16 4h2a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2h2"/></svg>
+          لصق
+        </button>
+        <button class="btn btn-grad" id="goBtn" onclick="startFetch()">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="7"/><path d="m21 21-4.3-4.3"/></svg>
+          تحميل
+        </button>
       </div>
-    </div>
-  </header>
-
-  <section class="books" id="books">
-    <div class="container">
-      <div class="section-head">
-        <span class="section-eyebrow"><i class="fa-solid fa-book-bookmark"></i> مكتبة الكتب</span>
-        <h2>كتب البكالوريا بصيغة PDF</h2>
-        <p>حمّل واقرأ كتب مواد البكالوريا. يتم حفظ كل كتاب داخل التطبيق ليعمل دون اتصال بالإنترنت.</p>
-      </div>
-      <div class="books-grid">
-        <article class="book-card">
-          <div class="book-cover">
-            <span class="stream-tag">علمي</span>
-            <i class="fa-solid fa-flask"></i>
-            <div class="subject-name">الكيمياء</div>
-          </div>
-          <div class="book-body">
-            <div>
-              <div class="book-title">الكيمياء — البكالوريا 2026</div>
-              <div class="book-meta">
-                <span><i class="fa-solid fa-file-pdf"></i> PDF</span>
-                <span id="fileSize"><i class="fa-solid fa-weight-hanging"></i> جارٍ التحضير...</span>
-                <span><i class="fa-solid fa-graduation-cap"></i> ثالث ثانوي</span>
-              </div>
-            </div>
-            <div class="download-area" id="downloadArea">
-              <button class="download-btn" id="downloadBtn" onclick="startDownload()">
-                <div class="progress-fill" id="progressFill"></div>
-                <span class="btn-text" id="btnText"><i class="fa-solid fa-download"></i> تحميل الكتاب</span>
-              </button>
-            </div>
-          </div>
-        </article>
+      <p class="hint">مثال: <code>https://www.instagram.com/reel/XXXXXX/</code> — يدعم المنشورات والريلز و IGTV</p>
+      <div class="badges">
+        <span class="badge"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg> بدون تسجيل دخول</span>
+        <span class="badge"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg> مجاني بالكامل</span>
+        <span class="badge"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg> لا نخزّن بياناتك</span>
+        <span class="badge"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg> جودة أصلية</span>
+        <span class="badge"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg> يعمل على الجوال</span>
       </div>
     </div>
-  </section>
 
-  <section class="questions" id="questions">
-    <div class="container">
-      <div class="section-head">
-        <span class="section-eyebrow"><i class="fa-solid fa-file-pen"></i> التدريب العملي</span>
-        <h2>أسئلة الدورات السابقة</h2>
-        <p>تدرّب على أسئلة الدورات الامتحانية السابقة لكل مادة. ستتم إضافة صور الأسئلة وحلولها لاحقاً.</p>
-      </div>
-      <div class="q-grid">
-        <article class="q-card">
-          <div class="q-thumb"><span class="q-year">2025</span><div class="placeholder"><i class="fa-regular fa-image"></i><span>صورة الأسئلة ستُضاف لاحقاً</span></div></div>
-          <div class="q-body"><span class="q-subject"><i class="fa-solid fa-tag"></i> كيمياء</span><div class="q-title">دورة 2025 - الكيمياء (علمي)</div><div class="q-meta"><span><i class="fa-solid fa-list-ol"></i> 16 سؤال</span><span><i class="fa-solid fa-clock"></i> 3 ساعات</span></div></div>
-        </article>
-        <article class="q-card">
-          <div class="q-thumb"><span class="q-year">2024</span><div class="placeholder"><i class="fa-regular fa-image"></i><span>صورة الأسئلة ستُضاف لاحقاً</span></div></div>
-          <div class="q-body"><span class="q-subject"><i class="fa-solid fa-tag"></i> كيمياء</span><div class="q-title">دورة 2024 - الكيمياء (علمي)</div><div class="q-meta"><span><i class="fa-solid fa-list-ol"></i> 16 سؤال</span><span><i class="fa-solid fa-clock"></i> 3 ساعات</span></div></div>
-        </article>
-      </div>
+    <!-- progress log -->
+    <div class="panel hidden" id="progressPanel" role="status" aria-live="polite">
+      <h3>
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M10.29 3.86 1.82 18a2 2 0 0 0 1.71 3h16.94a2 2 0 0 0 1.71-3L13.71 3.86a2 2 0 0 0-3.42 0z"/><path d="M12 9v4m0 4h.01"/></svg>
+        جارٍ المعالجة…
+      </h3>
+      <ul id="logList"></ul>
     </div>
-  </section>
 
-  <footer>
-    <div class="container">
-      <div class="footer-grid">
-        <div class="footer-brand">
-          <a href="#home" class="logo"><span class="logo-mark"><i class="fa-solid fa-book-open-reader"></i></span><span>دليلي</span></a>
-          <p>منصة تعليمية مجانية لطلاب البكالوريا السورية، توفر الكتب وأسئلة الدورات ومؤقت الامتحان في مكان واحد.</p>
-          <div class="social"><a href="#"><i class="fa-brands fa-telegram"></i></a><a href="#"><i class="fa-brands fa-facebook-f"></i></a><a href="#"><i class="fa-brands fa-instagram"></i></a></div>
-        </div>
-        <div class="footer-col"><h4>روابط سريعة</h4><ul><li><a href="#home">الرئيسية</a></li><li><a href="#books">الكتب</a></li><li><a href="#questions">أسئلة الدورات</a></li></ul></div>
-        <div class="footer-col"><h4>تواصل معنا</h4><ul><li><a href="#"><i class="fa-solid fa-envelope" style="margin-left:6px;"></i> البريد الإلكتروني</a></li><li><a href="#"><i class="fa-brands fa-telegram" style="margin-left:6px;"></i> قناة تيليجرام</a></li><li><a href="#"><i class="fa-solid fa-circle-question" style="margin-left:6px;"></i> الأسئلة الشائعة</a></li></ul></div>
-      </div>
-      <div class="footer-bottom"><p>&copy; 2026 <strong>دليلي</strong> — جميع الحقوق محفوظة. صُنع بشغف لطلاب البكالوريا السورية.</p></div>
-    </div>
-  </footer>
+    <!-- error -->
+    <div class="panel error-panel hidden" id="errorPanel" role="alert"></div>
 
-  <div class="pdf-modal" id="pdfModal">
-    <div class="pdf-toolbar">
-      <div class="pdf-title"><i class="fa-solid fa-book-open"></i><span id="pdfTitle">الكيمياء — البكالوريا 2026</span></div>
-      <div class="pdf-controls">
-        <button class="pdf-btn" id="prevPage" onclick="prevPage()"><i class="fa-solid fa-chevron-right"></i></button>
-        <span class="pdf-page-info"><span id="curPage">0</span> / <span id="totPages">0</span></span>
-        <button class="pdf-btn" id="nextPage" onclick="nextPage()"><i class="fa-solid fa-chevron-left"></i></button>
-        <button class="pdf-btn" onclick="zoomOut()"><i class="fa-solid fa-minus"></i></button>
-        <button class="pdf-btn" onclick="zoomIn()"><i class="fa-solid fa-plus"></i></button>
-        <button class="pdf-close" onclick="closePdf()"><i class="fa-solid fa-xmark"></i></button>
-      </div>
+    <!-- result -->
+    <div class="panel hidden" id="resultPanel"></div>
+  </div>
+</section>
+
+<!-- ===== Features ===== -->
+<section id="features">
+  <div class="container">
+    <div class="section-title">
+      <h2>لماذا إنستا فيو؟</h2>
+      <p>كل ما تحتاجه لتصفح وتحميل محتوى انستغرام العام في مكان واحد، مع أولوية كاملة للخصوصية.</p>
     </div>
-    <div class="pdf-container" id="pdfContainer">
-      <div class="pdf-loading" id="pdfLoading"><i class="fa-solid fa-spinner fa-spin"></i><span>جارٍ فتح الكتاب...</span></div>
-      <canvas id="pdfCanvas"></canvas>
+    <div class="features-grid">
+      <div class="feature">
+        <div class="f-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg></div>
+        <h3>تصفح مجهول</h3>
+        <p>شاهد المنشورات العامة والريلز بدون حساب وبدون أن يظهر اسمك في قائمة المشاهدات، فالمعاينة تتم من خلال صفحة التضمين الرسمية وليس عبر حسابك.</p>
+      </div>
+      <div class="feature">
+        <div class="f-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><path d="m7 10 5 5 5-5"/><path d="M12 15V3"/></svg></div>
+        <h3>تحميل بنقرة واحدة</h3>
+        <p>حمّل الفيديوهات والصور بجودتها الأصلية مباشرة إلى جهازك. زر التحميل يحفظ الملف فوراً دون خطوات إضافية أو إعلانات مزعجة.</p>
+      </div>
+      <div class="feature">
+        <div class="f-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="11" width="18" height="11" rx="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg></div>
+        <h3>خصوصية محكمة</h3>
+        <p>الموقع يعمل بالكامل من متصفحك، لا نطلب تسجيل دخول ولا نخزّن الروابط التي تلصقها، ولا نستخدم ملفات تعريف ارتباط لتتبعك.</p>
+      </div>
+      <div class="feature">
+        <div class="f-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M13 2 3 14h9l-1 8 10-12h-9l1-8z"/></svg></div>
+        <h3>سرعة فائقة</h3>
+        <p>ملف HTML واحد خفيف بدون إعلانات ولا أكواد تتبع، لذلك يفتح الموقع فوراً حتى على اتصالات الإنترنت الضعيفة.</p>
+      </div>
+      <div class="feature">
+        <div class="f-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="3" width="20" height="14" rx="2"/><path d="M8 21h8m-4-4v4"/></svg></div>
+        <h3>يعمل على كل الأجهزة</h3>
+        <p>تصميم متجاوب يعمل بسلاسة على الجوال والتابلت والحاسوب، وتحميل الفيديو من الجوال يتم عبر الضغط المطوّل بسهولة.</p>
+      </div>
+      <div class="feature">
+        <div class="f-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><path d="M14 2v6h6"/></svg></div>
+        <h3>يدعم كل أنواع المنشورات</h3>
+        <p>فيديو واحد، ريلز، IGTV، منشور متعدد الصور والفيديوهات (Carousel)، وصور مفردة — كلها مدعومة مع استخراج أفضل جودة متاحة.</p>
+      </div>
     </div>
   </div>
+</section>
 
-  <script>
-    /* ===== مؤقت البكالوريا 2027 ===== */
-    const EXAM_DATE = new Date('2027-06-07T08:00:00+03:00').getTime();
-    function pad(n){return String(n).padStart(2,'0');}
-    function updateCountdown(){
-      const diff=EXAM_DATE-Date.now();
-      if(diff<=0){['cdDays','cdHours','cdMinutes','cdSeconds'].forEach(id=>document.getElementById(id).textContent='00');return;}
-      document.getElementById('cdDays').textContent=pad(Math.floor(diff/86400000));
-      document.getElementById('cdHours').textContent=pad(Math.floor((diff%86400000)/3600000));
-      document.getElementById('cdMinutes').textContent=pad(Math.floor((diff%3600000)/60000));
-      document.getElementById('cdSeconds').textContent=pad(Math.floor((diff%60000)/1000));
+<!-- ===== Steps ===== -->
+<section id="steps">
+  <div class="container">
+    <div class="section-title">
+      <h2>حمّل فيديو في 3 خطوات</h2>
+      <p>عملية بسيطة لا تستغرق أكثر من نصف دقيقة.</p>
+    </div>
+    <div class="steps">
+      <div class="step">
+        <div class="num">1</div>
+        <h3>انسخ الرابط</h3>
+        <p>افتح تطبيق انستغرام، اضغط على النقاط الثلاث ⋮ أعلى المنشور ثم «نسخ الرابط». يمكنك أيضاً نسخ الرابط من زر «مشاركة» أو من المتصفح مباشرة.</p>
+      </div>
+      <div class="step">
+        <div class="num">2</div>
+        <h3>ألصقه في الأداة</h3>
+        <p>الصق الرابط في الحقل أعلى الصفحة واضغط زر «تحميل». ستظهر لك حالة المعالجة خطوة بخطوة لحظياً.</p>
+      </div>
+      <div class="step">
+        <div class="num">3</div>
+        <h3>شاهد وحمّل</h3>
+        <p>اضغط «معاينة» لمشاهدة المنشور بشكل مجهول، أو «تحميل الفيديو» لحفظه بجودته الأصلية على جهازك مباشرة.</p>
+      </div>
+</div>
+  </div>
+</section>
+
+<!-- ===== Privacy strip ===== -->
+<section id="privacy">
+  <div class="container">
+    <div class="privacy-strip">
+      <div class="f-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/><path d="m9 12 2 2 4-4"/></svg></div>
+      <div>
+        <h2>خصوصيتك أولاً</h2>
+        <p>لا نجمع أي بيانات شخصية ولا نطلب كلمة مرور انستغرام أبداً. جميع العمليات تجري في متصفحك مباشرة، والرابط الذي تلصقه يُستخدم لجلب المحتوى فقط ثم يُنسى. نستخدم خدمات وسيطة عامة (بروكسيات) لجلب بيانات المنشورات العامة، وهي لا ترسل إليها سوى رابط المنشور نفسه. احترم حقوق أصحاب المحتوى: استخدم التحميل للأغراض الشخصية فقط.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ===== FAQ ===== -->
+<section id="faq">
+  <div class="container">
+    <div class="section-title">
+      <h2>الأسئلة الشائعة</h2>
+      <p>إجابات مباشرة عن أكثر ما يسأل عنه المستخدمون.</p>
+    </div>
+    <div class="faq">
+      <details>
+        <summary>هل الخدمة مجانية فعلاً؟</summary>
+        <p>نعم، مجانية بالكامل وبدون حدود يومية على عدد التحميلات. الموقع ملف واحد خفيف بلا إعلانات، وتكلفة جلب البيانات يتحملها مزوّد الخدمة الوسيط العام.</p>
+      </details>
+      <details>
+        <summary>هل يمكن تحميل الفيديوهات من الحسابات الخاصة؟</summary>
+        <p>لا. الأداة تعمل مع المنشورات العامة فقط. الحسابات الخاصة محمية بإعدادات الخصوصية، ومحاولة تجاوز ذلك مخالفة لشروط انستغرام ولأخلاقيات استخدام الإنترنت.</p>
+      </details>
+      <details>
+        <summary>هل يعرف صاحب المنشور أنني شاهدت أو حمّلت الفيديو؟</summary>
+        <p>المعاينة تتم عبر صفحة التضمين الرسمية دون حساب، لذلك لا يظهر اسمك في إحصائيات المشاهدات. التحميل يجري من متصفحك مباشرة، وليس هناك إشعار للطرف الآخر.</p>
+      </details>
+      <details>
+        <summary>ماذا لو فشل التحميل؟</summary>
+        <p>أغلب حالات الفشل سببها حجب مؤقت للخدمات الوسيطة أو رابط غير صحيح. جرّب: التأكد من أن المنشور عام، إعادة المحاولة بعد دقيقة، مسح ذاكرة التخزين المؤقت للمتصفح، أو تجربة متصفح آخر. ستظهر لك رسالة توضح الخطأ بالضبط.</p>
+      </details>
+      <details>
+        <summary>على جوالي يفتح الفيديو بدل تحميله، ما الحل؟</summary>
+        <p>على بعض متصفحات الجوال يفتح الفيديو في نافذة تشغيل بدل تنزيله. في هذه الحالة اضغط ضغطاً مطوّلاً على رابط التحميل ثم اختر «تحميل الفيديو» أو «حفظ الملف»، أو استخدم متصفح كروم واضغط مطولاً على زر التحميل واختر «تنزيل الرابط».</p>
+      </details>
+      <details>
+        <summary>هل التحميل قانوني؟</summary>
+        <p>تحميل المحتوى للاستخدام الشخصي والمشاهدة دون اتصال مسموح في معظم الحالات، لكن إعادة نشر المحتوى أو استخدامه تجارياً دون إذن صاحبه يُعد انتهاكاً لحقوق الملكية. دائماً استشهد بالمصدر واحترم حقوق المبدعين.</p>
+      </details>
+      <details>
+        <summary>بأي جودة يتم التحميل؟</summary>
+        <p>نستخرج تلقائياً أعلى جودة متاحة للمنشور، وهي عادةً نفس الجودة الأصلية التي رفعها صاحب الحساب. لا يوجد خفض للجودة أو علامات مائية من طرفنا.</p>
+      </details>
+    </div>
+  </div>
+</section>
+</main>
+
+<footer>
+  <div class="container">
+    <div class="foot-links">
+      <a href="#downloader">أداة التحميل</a>
+      <a href="#features">المميزات</a>
+      <a href="#steps">طريقة الاستخدام</a>
+      <a href="#privacy">الخصوصية</a>
+      <a href="#faq">الأسئلة الشائعة</a>
+    </div>
+    <p>إنستا فيو — أداة مستقلة غير تابعة لشركة انستغرام أو ميتا.</p>
+    <p class="disclaimer">إخلاء مسؤولية: هذا الموقع أداة تقنية مستقلة لا تنتمي إلى انستغرام ولا مرتبطة به. جميع العلامات التجارية ملك أصحابها. استخدم الأداة للمحتوى العام وللأغراض الشخصية فقط، واحترم حقوق الملكية الفكرية لأصحاب المحتوى.</p>
+  </div>
+</footer>
+
+<!-- Preview modal -->
+<div class="modal" id="previewModal" role="dialog" aria-modal="true" aria-labelledby="previewTitle">
+  <div class="modal-box">
+    <div class="modal-head">
+      <h3 id="previewTitle">معاينة المنشور</h3>
+      <button class="modal-close" onclick="closePreview()" aria-label="إغلاق">✕</button>
+    </div>
+    <div class="modal-body">
+      <iframe id="previewFrame" title="معاينة منشور انستغرام" scrolling="no" allowfullscreen></iframe>
+      <p class="modal-note">المعاينة تُعرض عبر صفحة التضمين الرسمية من انستغرام — بدون حساب وبدون تسجيل دخول.</p>
+    </div>
+  </div>
+</div>
+
+<div id="toast" role="status" aria-live="polite"></div>
+<script>
+'use strict';
+/* =====================================================
+   إنستا فيو — محرك التصفح والتحميل
+   استراتيجية متعددة الطبقات:
+   1) جلب صفحة المنشور عبر سلسلة بروكسيات CORS عامة
+   2) استخراج روابط الفيديو/الصور من JSON الخاص بالمنشور
+   3) خطة بديلة دائمة: معاينة عبر صفحة التضمين الرسمية
+   ===================================================== */
+
+// ---------- عناصر واجهة ----------
+const $ = (id) => document.getElementById(id);
+const urlInput = $('urlInput'), goBtn = $('goBtn'),
+      progressPanel = $('progressPanel'), logList = $('logList'),
+      errorPanel = $('errorPanel'), resultPanel = $('resultPanel'),
+      previewModal = $('previewModal'), previewFrame = $('previewFrame'),
+      toastEl = $('toast');
+
+// ---------- ثوابت ----------
+const PROXIES = [
+  { name:'AllOrigins',  build:(u)=>`https://api.allorigins.win/raw?url=${encodeURIComponent(u)}` },
+  { name:'Codetabs',    build:(u)=>`https://api.codetabs.com/v1/proxy?quest=${encodeURIComponent(u)}` },
+  { name:'corsproxy.io',build:(u)=>`https://corsproxy.io/?url=${encodeURIComponent(u)}` },
+  { name:'ThingProxy',  build:(u)=>`https://thingproxy.freeboard.io/fetch/${u}` },
+  { name:'Whateverorigin', build:(u)=>`https://api.whateverorigin.org/get?url=${encodeURIComponent(u)}` },
+  { name:'Jina Reader', build:(u)=>`https://r.jina.ai/${u}` },
+];
+const TIMEOUT_MS = 15000;
+const UA = 'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/120.0.0.0 Safari/537.36';
+
+// ---------- أدوات مساعدة ----------
+function sleep(ms){ return new Promise(r=>setTimeout(r,ms)); }
+
+function toast(msg, type){
+  toastEl.textContent = msg;
+  toastEl.className = 'show' + (type ? ' ' + type : '');
+  clearTimeout(toast._t);
+  toast._t = setTimeout(()=>{ toastEl.className=''; }, 3200);
+}
+
+// سجل تقدم حي
+function log(text, state){ // state: 'run'|'ok'|'err'|undefined
+  const li = document.createElement('li');
+  const icon = document.createElement('span');
+  icon.className = 'log-icon' + (state==='run'?' spin': state==='ok'?' ok': state==='err'?' err':'');
+  icon.textContent = state==='ok'?'✓': state==='err'?'✕':'';
+  li.appendChild(icon);
+  const span = document.createElement('span');
+  span.textContent = text;
+  li.appendChild(span);
+  logList.appendChild(li);
+  li.scrollIntoView({block:'nearest'});
+  return (newText, newState)=>{
+    span.textContent = newText;
+    icon.className = 'log-icon' + (newState==='run'?' spin': newState==='ok'?' ok': newState==='err'?' err':'');
+    icon.textContent = newState==='ok'?'✓': newState==='err'?'✕':'';
+  };
+}
+
+function resetPanels(){
+  progressPanel.classList.add('hidden');
+  errorPanel.classList.add('hidden');
+  resultPanel.classList.add('hidden');
+  resultPanel.classList.remove('error-panel');
+  logList.innerHTML = '';
+}
+
+// ---------- تحليل الرابط ----------
+function parseInstagramUrl(raw){
+  let url = raw.trim();
+  if (!url) return { error:'empty' };
+  if (!/^https?:\/\//i.test(url)) url = 'https://' + url.replace(/^\/+/, '');
+  let u;
+  try { u = new URL(url); } catch { return { error:'invalid' }; }
+  const host = u.hostname.replace(/^www\./,'').toLowerCase();
+  const known = ['instagram.com','instagr.am','ig.me','ddinstagram.com','kkinstagram.com','d.ddinstagram.com','instagramez.com'];
+  if (!known.some(h => host===h || host.endsWith('.'+h))) return { error:'not_ig' };
+  // استخراج نوع المنشور والمعرّف
+  const m = u.pathname.match(/\/(p|reel|reels|tv)\/([A-Za-z0-9_-]{5,})/);
+  if (m){
+    const kind = (m[1]==='p') ? 'post' : (m[1]==='tv') ? 'igtv' : 'reel';
+    return { kind, shortcode:m[2], canonical:`https://www.instagram.com/p/${m[2]}/` };
+  }
+  const s = u.pathname.match(/\/stories\/([^\/]+)\/(\d+)/);
+  if (s) return { error:'story' };
+  const prof = u.pathname.match(/^\/([A-Za-z0-9._]{1,30})\/?$/);
+  if (prof && !['p','reel','reels','tv','explore','accounts','about','legal','developer','directory'].includes(prof[1]))
+    return { error:'profile', username: prof[1] };
+  return { error:'unknown' };
+}
+
+// ---------- جلب عبر البروكسي مع سباق جزئي ----------
+async function fetchViaProxies(targetUrl, onLog){
+  for (const p of PROXIES){
+    const li = onLog(`محاولة الاتصال عبر ${p.name}…`, 'run');
+    const ctrl = new AbortController();
+    const timer = setTimeout(()=>ctrl.abort(), TIMEOUT_MS);
+    try {
+      const res = await fetch(p.build(targetUrl), { signal: ctrl.signal, headers:{ 'Accept':'*/*' } });
+      clearTimeout(timer);
+      if (!res.ok){ li(`خدمة ${p.name} ردّت بالخطأ ${res.status}`, 'err'); continue; }
+      const text = await res.text();
+      if (!text || text.length < 500){ li(`خدمة ${p.name} أعادت محتوى فارغاً`, 'err'); continue; }
+      li(`تم الاتصال عبر ${p.name} بنجاح (${Math.round(text.length/1024)} كيلوبايت)`, 'ok');
+      return { text, proxy: p.name };
+    } catch(e){
+      clearTimeout(timer);
+      li(`تعذّر الوصول إلى ${p.name}`, 'err');
     }
-    updateCountdown(); setInterval(updateCountdown,1000);
+  }
+  return null;
+}
 
-    /* ===== منع النسخ والتكبير ===== */
-    document.addEventListener('contextmenu',e=>e.preventDefault());
-    document.addEventListener('selectstart',e=>e.preventDefault());
-    document.addEventListener('copy',e=>e.preventDefault());
-    document.addEventListener('cut',e=>e.preventDefault());
-    document.addEventListener('dragstart',e=>e.preventDefault());
-    document.addEventListener('gesturestart',e=>e.preventDefault());
-    document.addEventListener('gesturechange',e=>e.preventDefault());
-    document.addEventListener('keydown',e=>{
-      if((e.ctrlKey||e.metaKey)&&['+','-','=','0','u'].includes(e.key.toLowerCase()))e.preventDefault();
-      if(e.key==='F12')e.preventDefault();
-      if((e.ctrlKey||e.metaKey)&&e.shiftKey&&['i','j'].includes(e.key.toLowerCase()))e.preventDefault();
+// ---------- استخراج الوسائط ----------
+function extractMedia(html){
+  const out = { videos:[], images:[], caption:'', username:'', isVideo:false, carousel:false };
+  // 1) وسم og:video / og:image من meta
+  const ogV = html.match(/<meta[^>]+property=["']og:video(?::secure_url)?["'][^>]+content=["']([^"']+)["']/i)
+          || html.match(/<meta[^>]+content=["']([^"']+)["'][^>]+property=["']og:video(?::secure_url)?["']/i);
+  if (ogV) out.videos.push(decodeHTML(ogV[1]));
+  const ogI = html.match(/<meta[^>]+property=["']og:image["'][^>]+content=["']([^"']+)["']/i)
+          || html.match(/<meta[^>]+content=["']([^"']+)["'][^>]+property=["']og:image["']/i);
+  if (ogI) out.images.push(decodeHTML(ogI[1]));
+  const ogT = html.match(/<meta[^>]+property=["']og:title["'][^>]+content=["']([^"']+)["']/i);
+  if (ogT) out.caption = decodeHTML(ogT[1]);
+
+  // 2) video_url داخل JSON
+  const jsonVids = [...html.matchAll(/"video_url"\s*:\s*"([^"]+)"/g)].map(m=>decodeJSON(m[1])).filter(v=>v && v.startsWith('http'));
+  out.videos.push(...jsonVids);
+  // نسخ متعددة الجودة إن وجدت
+  const qualVids = [...html.matchAll(/"(?:playable_url|playable_url_quality_hd|video_versions)"[^\]]{0,600}?"url"\s*:\s*"([^"]+)"/g)].map(m=>decodeJSON(m[1]));
+  out.videos.push(...qualVids);
+
+  // 3) صور المنشور (display_url) + الكاروسيل
+  const jsonImgs = [...html.matchAll(/"display_url"\s*:\s*"([^"]+)"/g)].map(m=>decodeJSON(m[1]));
+  out.images.push(...jsonImgs);
+  const carouselImgs = [...html.matchAll(/"display_src"\s*:\s*"([^"]+)"/g)].map(m=>decodeJSON(m[1]));
+  out.images.push(...carouselImgs);
+
+  // 4) نص المنشور واسم المستخدم من JSON
+  const cap = html.match(/"edge_media_to_caption"\s*:\s*\{"edges"\s*:\s*\[\{"node"\s*:\s*\{"text"\s*:\s*"([^"]+)"/);
+  if (cap) out.caption = decodeJSON(cap[1]);
+  const user = html.match(/"owner"\s*:\s*\{[^}]*?"username"\s*:\s*"([^"]+)"/) || html.match(/"username"\s*:\s*"([^"]+)"/);
+  if (user) out.username = user[1];
+  const vidFlag = html.match(/"is_video"\s*:\s*true/);
+  out.isVideo = out.videos.length > 0 || !!vidFlag;
+  out.carousel = jsonImgs.length + carouselImgs.length > 1;
+
+  // إزالة التكرار وتنقية
+  out.videos = dedupe(out.videos.filter(v=>/\.(mp4|mov|m3u8)|video/i.test(v) || v.includes('video')));
+  out.images = dedupe(out.images.filter(i=>/\.(jpg|jpeg|webp|png)|photo|image/i.test(i)));
+  if (out.videos.length) out.isVideo = true;
+  return out;
+}
+
+function decodeHTML(s){ const t=document.createElement('textarea'); t.innerHTML=s; return t.value.trim(); }
+function decodeJSON(s){ try { return JSON.parse('"'+s.replace(/"/g,'\\"')+'"'); } catch { return s; } }
+function dedupe(arr){ return [...new Set(arr)]; }
+function escapeHTML(s){ return String(s).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c])); }
+
+// ---------- محاولة جلب مباشرة (قد يمنعها CORS لكن نجرب) ----------
+async function tryDirect(targetUrl, onLog){
+  const li = onLog('محاولة جلب مباشر…', 'run');
+  try{
+    const ctrl = new AbortController();
+    const timer = setTimeout(()=>ctrl.abort(), 8000);
+    const res = await fetch(targetUrl, { signal: ctrl.signal, mode:'cors' });
+    clearTimeout(timer);
+    if (res.ok){
+      const text = await res.text();
+      if (text && text.length > 2000){
+        li('تم الجلب المباشر بنجاح', 'ok');
+        return text;
+      }
+    }
+    li('الجلب المباشر غير متاح', 'err');
+  } catch { li('الجلب المباشر محجوب (CORS)', 'err'); }
+  return null;
+}
+
+// ---------- العملية الرئيسية ----------
+let currentMedia = null;
+let currentPost = null;
+
+async function startFetch(){
+  const raw = urlInput.value;
+  resetPanels();
+  const parsed = parseInstagramUrl(raw);
+  if (parsed.error){
+    showInputError(parsed);
+    return;
+  }
+  goBtn.disabled = true;
+  progressPanel.classList.remove('hidden');
+  currentPost = parsed;
+
+  const l1 = log(`تم التعرّف على الرابط: ${parsed.kind==='reel'?'ريلز':parsed.kind==='igtv'?'IGTV':'منشور'} (${parsed.shortcode})`, 'ok');
+
+  // 1) جلب محتوى المنشور
+  const embedUrl = `https://www.instagram.com/p/${parsed.shortcode}/embed/captioned/`;
+  let media = null;
+  let source = null;
+
+  const directHtml = await tryDirect(embedUrl, log);
+  if (directHtml){
+    media = extractMedia(directHtml);
+    if (media.images.length || media.videos.length) source = 'embed';
+  }
+
+  if (!source){
+    const viaProxy = await fetchViaProxies(embedUrl, log);
+    if (viaProxy){
+      let html = viaProxy.text;
+      // whateverorigin يغلّف النتيجة بـ JSON
+      if (viaProxy.proxy === 'Whateverorigin'){
+        try { html = JSON.parse(html).contents; } catch {}
+      }
+      media = extractMedia(html);
+      if (media.images.length || media.videos.length) source = 'proxy:'+viaProxy.proxy;
+    }
+  }
+
+  // 2) عرض النتيجة
+  if (media && (media.videos.length || media.images.length)){
+    l1('اكتملت المعالجة', 'ok');
+    log('تم استخراج روابط الوسائط بنجاح', 'ok');
+    currentMedia = media;
+    showResult(media, parsed, source);
+    progressPanel.classList.add('hidden');
+    toast('تم جلب المحتوى بنجاح ✓', 'ok');
+  } else {
+    currentMedia = null;
+    log('لم نتمكن من استخراج روابط مباشرة للوسائط', 'err');
+    log('المعاينة عبر صفحة التضمين الرسمية متاحة دائماً كبديل', 'run');
+    showEmbedFallback(parsed);
+    progressPanel.classList.add('hidden');
+    toast('تعذّر الاستخراج المباشر — تم تفعيل وضع المعاينة', 'err');
+  }
+  goBtn.disabled = false;
+}
+
+function showInputError(parsed){
+  urlInput.classList.add('shake');
+  setTimeout(()=>urlInput.classList.remove('shake'), 400);
+  const messages = {
+    empty:'الرجاء لصق رابط المنشور أولاً',
+    invalid:'الرابط غير صالح — تأكد من نسخه كاملاً',
+    not_ig:'هذا الرابط ليس من انستغرام',
+    story:'روابط الستوري غير مدعومة حالياً — أدخل رابط منشور أو ريلز',
+    profile:'هذا رابط ملف شخصي — المطلوب رابط منشور أو ريلز محدد',
+    unknown:'لم نتعرّف على هذا النوع من الروابط — انسخ رابط منشور مثل instagram.com/p/XXXX',
+  };
+  toast(messages[parsed.error] || 'رابط غير صالح', 'err');
+}
+
+// ---------- عرض النتيجة ----------
+function showResult(media, post, source){
+  const isVid = media.videos.length > 0;
+  const mainUrl = isVid ? media.videos[0] : (media.images[0] || '');
+  const kindLabel = isVid ? '🎬 فيديو' : '🖼️ صورة';
+  const srcNote = source && source.startsWith('proxy:') ? `مصدر الجلب: ${source.split(':')[1]}` : (source==='embed'?'مصدر الجلب: مباشر':'');
+
+  const actions = [];
+  if (isVid){
+    actions.push(`<button class="btn btn-grad" onclick="downloadMedia(0)">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><path d="m7 10 5 5 5-5"/><path d="M12 15V3"/></svg>
+      تحميل الفيديو (MP4)</button>`);
+  } else {
+    actions.push(`<button class="btn btn-grad" onclick="downloadMedia(0)">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><path d="m7 10 5 5 5-5"/><path d="M12 15V3"/></svg>
+      تحميل الصورة (JPG)</button>`);
+  }
+  actions.push(`<button class="btn btn-ghost" onclick="openPreview('${post.shortcode}')">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M2 12s3.5-7 10-7 10 7 10 7-3.5 7-10 7-10-7-10-7z"/><circle cx="12" cy="12" r="3"/></svg>
+    معاينة مجهولة</button>`);
+
+  const items = [];
+  const all = [];
+  media.videos.forEach((v,i)=>all.push({type:'video', url:v, idx:i}));
+  media.images.forEach((img,i)=>all.push({type:'image', url:img, idx:media.videos.length+i}));
+  if (all.length > 1){
+    all.slice(0, 12).forEach((item, i)=>{
+      const badge = item.type==='video' ? `<span class="is-video"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M8 5v14l11-7z"/></svg> فيديو</span>` : '';
+      items.push(`<div class="carousel-item">
+        <img src="${item.url}" alt="عنصر ${i+1} من المنشور" loading="lazy" onerror="this.src='${media.images[0]||''}';this.onerror=null">
+        ${badge}
+        <button class="dl-mini" onclick="downloadMedia(${item.idx})">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><path d="m7 10 5 5 5-5"/><path d="M12 15V3"/></svg>
+          تحميل
+        </button>
+      </div>`);
     });
-    let lastTouchEnd=0;
-    document.addEventListener('touchend',e=>{const now=Date.now();if(now-lastTouchEnd<=300)e.preventDefault();lastTouchEnd=now;},{passive:false});
+  }
 
-    /* ===== نظام Toast (بدل alert — لا يظهر رابط الموقع) ===== */
-    function showToast(msg, type='info'){
-      const existing=document.querySelector('.custom-toast');
-      if(existing) existing.remove();
-      const toast=document.createElement('div');
-      toast.className='custom-toast '+(type==='error'?'error':type==='success'?'success':'');
-      const icon=type==='error'?'triangle-exclamation':type==='success'?'circle-check':'circle-info';
-      toast.innerHTML='<i class="fa-solid fa-'+icon+'"></i><span>'+msg+'</span>';
-      document.body.appendChild(toast);
-      setTimeout(()=>toast.classList.add('show'),10);
-      setTimeout(()=>{toast.classList.remove('show');setTimeout(()=>toast.remove(),300);},3500);
+  resultPanel.innerHTML = `
+    <div class="result-head">
+      <div class="result-thumb">
+        <img src="${media.images[0] || ''}" alt="صورة مصغّرة للمنشور" onerror="this.style.display='none'">
+        ${isVid ? `<div class="play-overlay"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M8 5v14l11-7z"/></svg></div>` : ''}
+      </div>
+      <div class="result-meta">
+        <span class="kind">${media.carousel ? '🗂️ منشور متعدد' : kindLabel}${media.username ? ` · @${media.username}` : ''}</span>
+        ${media.caption ? `<p class="caption">${escapeHTML(media.caption.slice(0,300))}</p>` : ''}
+        <div class="result-actions">${actions.join('')}</div>
+      </div>
+    </div>
+    ${items.length ? `<div class="carousel-grid">${items.join('')}</div>` : ''}
+    ${srcNote ? `<p class="result-note">${srcNote} — تم جلب المحتوى عبر قناة مشفّرة، ولا يظهر اسمك ضمن مشاهدي المنشور.</p>` : ''}
+  `;
+  resultPanel.classList.remove('hidden');
+  resultPanel.scrollIntoView({behavior:'smooth', block:'nearest'});
+}
+
+function showEmbedFallback(post){
+  errorPanel.innerHTML = `
+    <h3><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><path d="M12 8v4m0 4h.01"/></svg>
+    تعذّر استخراج رابط مباشر هذا الوقت</h3>
+    <p>واجهت الخدمات الوسيطة ضغطاً أو حجباً مؤقتاً. يمكنك:</p>
+    <ul>
+      <li>إعادة المحاولة بعد قليل بالضغط على زر «تحميل» مرة أخرى</li>
+      <li>استخدام المعاينة المجهولة الآن لمشاهدة المنشور كاملاً</li>
+      <li>التأكد من أن المنشور عام وليس من حساب خاص</li>
+    </ul>
+    <div class="result-actions" style="margin-top:1rem">
+      <button class="btn btn-grad" onclick="openPreview('${post.shortcode}')">معاينة مجهولة الآن</button>
+      <button class="btn btn-ghost" onclick="startFetch()">إعادة المحاولة</button>
+    </div>
+  `;
+  errorPanel.classList.remove('hidden');
+  errorPanel.scrollIntoView({behavior:'smooth', block:'nearest'});
+}
+
+// ---------- التحميل ----------
+async function downloadMedia(idx){
+  if (!currentMedia){
+    toast('لا يوجد محتوى للتحميل — ألصق رابطاً أولاً', 'err');
+    return;
+  }
+  const all = [...currentMedia.videos, ...currentMedia.images];
+  const url = all[idx];
+  if (!url){ toast('عنصر غير موجود', 'err'); return; }
+  const isVid = idx < currentMedia.videos.length;
+  const ext = isVid ? 'mp4' : 'jpg';
+  const name = `instaview_${currentPost ? currentPost.shortcode : 'media'}_${idx+1}.${ext}`;
+
+  toast(isVid ? 'جارٍ تجهيز الفيديو للتحميل…' : 'جارٍ تجهيز الصورة للتحميل…', 'ok');
+  try{
+    // محاولة جلب الملف كـ Blob لتحميل موثوق (قد تفشل بسبب CORS)
+    const res = await fetch(url);
+    if (res.ok){
+      const blob = await res.blob();
+      triggerDownload(URL.createObjectURL(blob), name);
+      toast('بدأ التحميل ✓', 'ok');
+      return;
     }
+    throw new Error('bad status');
+  } catch {
+    // خطة بديلة: فتح الرابط مباشرة (يعمل لأن CDN انستغرام يسمح بذلك عادة)
+    const a = document.createElement('a');
+    a.href = url;
+    a.download = name;
+    a.target = '_blank';
+    a.rel = 'noopener';
+    document.body.appendChild(a);
+    a.click();
+    a.remove();
+    toast('فُتح ملف الوسائط — إن لم يبدأ التحميل، اضغط مطوّلاً واختر «حفظ»', 'ok');
+  }
+}
 
-    /* ===== pdf.js setup ===== */
-    if(typeof pdfjsLib!=='undefined'){
-      pdfjsLib.GlobalWorkerOptions.workerSrc='https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.worker.min.js';
-    }
+function triggerDownload(href, name){
+  const a = document.createElement('a');
+  a.href = href;
+  a.download = name;
+  document.body.appendChild(a);
+  a.click();
+  a.remove();
+  setTimeout(()=>{ try{ URL.revokeObjectURL(href); }catch{} }, 4000);
+}
 
-    /* ===== بيانات الكتاب ===== */
-    const BOOK={
-      title:'الكيمياء — البكالوريا 2026',
-      fileName:'chemistry_2026.pdf',
-      mediafireUrl:'https://www.mediafire.com/file/63br57u2ll159zt/%D9%83%D8%AA%D8%A7%D8%A8_%D8%A7%D9%84%D9%83%D9%8A%D9%85%D9%8A%D8%A7%D8%A1_2026_%D8%AF%D9%84%D9%8A%D9%84_%D8%A7%D9%84%D8%B7%D8%A7%D9%84%D8%A8.pdf/file',
-      directUrl:null, fileSize:null
-    };
+// ---------- المعاينة ----------
+function openPreview(shortcode){
+  previewFrame.src = `https://www.instagram.com/p/${shortcode}/embed/captioned/`;
+  previewModal.classList.add('open');
+  document.body.style.overflow = 'hidden';
+}
+function closePreview(){
+  previewModal.classList.remove('open');
+  previewFrame.src = 'about:blank';
+  document.body.style.overflow = '';
+}
+previewModal.addEventListener('click', (e)=>{ if (e.target === previewModal) closePreview(); });
+document.addEventListener('keydown', (e)=>{ if (e.key === 'Escape') closePreview(); });
 
-    const isApk=typeof window.DaleeliNative!=='undefined';
-    const PROXIES=[
-      u=>'https://api.allorigins.win/raw?url='+encodeURIComponent(u),
-      u=>'https://corsproxy.io/?url='+encodeURIComponent(u),
-      u=>'https://api.codetabs.com/v1/proxy/?quest='+u
-    ];
+// ---------- أحداث ----------
+urlInput.addEventListener('keydown', (e)=>{ if (e.key === 'Enter') startFetch(); });
+urlInput.addEventListener('paste', ()=>{ setTimeout(()=>{ if (parseInstagramUrl(urlInput.value).shortcode) startFetch(); }, 120); });
 
-    function formatBytes(b){
-      if(b<1024)return b+' B';
-      if(b<1048576)return (b/1024).toFixed(1)+' KB';
-      return (b/1048576).toFixed(1)+' MB';
-    }
-
-    /* ===== استخراج الرابط المباشر من Mediafire ===== */
-    async function getMediafireInfo(){
-      if(isApk){
-        return JSON.parse(DaleeliNative.getMediafireInfo(BOOK.mediafireUrl));
-      }
-      for(const proxy of PROXIES){
-        try{
-          const res=await fetch(proxy(BOOK.mediafireUrl));
-          if(!res.ok)continue;
-          const html=await res.text();
-          const linkMatch=html.match(/https?:\/\/download\d+\.mediafire\.com\/[^\s"'<>]+/);
-          if(!linkMatch)continue;
-          let directUrl=linkMatch[0].replace(/&amp;/g,'&');
-          let fileSize='';
-          const sizeMatch=html.match(/([\d.,]+)\s*(KB|MB|GB)/i);
-          if(sizeMatch)fileSize=sizeMatch[0];
-          return{directUrl,fileSize};
-        }catch(e){continue;}
-      }
-      throw new Error('تعذّر الحصول على رابط التحميل');
-    }
-
-    /* ===== تحديث شريط التقدم ===== */
-    function updateProgress(percent,received,total){
-      const btn=document.getElementById('downloadBtn');
-      const fill=document.getElementById('progressFill');
-      const text=document.getElementById('btnText');
-      if(btn)btn.disabled=true;
-      if(fill)fill.style.width=percent+'%';
-      if(text){
-        if(percent>0)text.innerHTML='<i class="fa-solid fa-spinner fa-spin"></i> جارٍ التحميل... '+Math.round(percent)+'%';
-        else if(received>0)text.innerHTML='<i class="fa-solid fa-spinner fa-spin"></i> تم تحميل '+formatBytes(received);
-      }
-    }
-
-    function showDownloaded(){
-      const area=document.getElementById('downloadArea');
-      area.innerHTML='<div class="status-badge"><i class="fa-solid fa-circle-check"></i> تم حفظ الكتاب — يعمل دون اتصال</div>'+
-        '<button class="open-btn" onclick="openBook()"><i class="fa-solid fa-book-open"></i> فتح الكتاب داخل الموقع</button>';
-    }
-
-    function showError(msg){
-      const area=document.getElementById('downloadArea');
-      area.innerHTML='<div class="status-badge error"><i class="fa-solid fa-triangle-exclamation"></i> '+msg+'</div>'+
-        '<button class="download-btn" onclick="startDownload()"><span class="btn-text"><i class="fa-solid fa-rotate-right"></i> إعادة المحاولة</span></button>';
-    }
-
-    /* ===== بدء التحميل ===== */
-    async function startDownload(){
-      const btn=document.getElementById('downloadBtn');
-      if(btn)btn.disabled=true;
-      try{
-        if(!BOOK.directUrl){
-          updateProgress(0);
-          const info=await getMediafireInfo();
-          BOOK.directUrl=info.directUrl;
-          if(info.fileSize){
-            BOOK.fileSize=info.fileSize;
-            const fs=document.getElementById('fileSize');
-            if(fs)fs.innerHTML='<i class="fa-solid fa-weight-hanging"></i> '+info.fileSize;
-          }
-        }
-        if(!BOOK.directUrl){showError('تعذّر الحصول على رابط التحميل');return;}
-
-        if(isApk){
-          DaleeliNative.downloadFile(BOOK.directUrl,BOOK.fileName);
-          // polling محسّن — يتحقق من الملف + الحالة
-          const poll=setInterval(()=>{
-            const raw=DaleeliNative.getDownloadStatus(BOOK.fileName);
-            const st=JSON.parse(raw);
-            // تحقق من الملف أولاً (الأكثر موثوقية)
-            if(st.fileExists===true||st.status===8){
-              clearInterval(poll);
-              showDownloaded();
-              showToast('تم تحميل الكتاب بنجاح!','success');
-              return;
-            }
-            if(st.status===16){
-              clearInterval(poll);
-              showError('فشل التحميل — تحقق من الاتصال');
-              return;
-            }
-            if(st.total>0){
-              updateProgress((st.downloaded/st.total)*100);
-            }else if(st.downloaded>0){
-              updateProgress(0,st.downloaded,0);
-            }
-          },400);
-        }else{
-          const blob=await downloadWithProgress(BOOK.directUrl,(received,total)=>{
-            if(total>0)updateProgress((received/total)*100,received,total);
-            else updateProgress(0,received,0);
-          });
-          await storeBlob(BOOK.fileName,blob);
-          showDownloaded();
-        }
-      }catch(e){
-        showError(e.message||'حدث خطأ أثناء التحميل');
-      }
-    }
-
-    function downloadWithProgress(url,onProgress){
-      return new Promise((resolve,reject)=>{
-        const proxyUrl='https://corsproxy.io/?url='+encodeURIComponent(url);
-        const xhr=new XMLHttpRequest();
-        xhr.open('GET',proxyUrl);
-        xhr.responseType='blob';
-        xhr.onprogress=e=>{if(e.lengthComputable)onProgress(e.loaded,e.total);else onProgress(e.loaded,0);};
-        xhr.onload=()=>{if(xhr.status===200)resolve(xhr.response);else reject(new Error('HTTP '+xhr.status));};
-        xhr.onerror=()=>reject(new Error('خطأ في الشبكة'));
-        xhr.send();
-      });
-    }
-
-    /* ===== IndexedDB ===== */
-    function openDB(){return new Promise((resolve,reject)=>{const req=indexedDB.open('DaleeliDB',1);req.onupgradeneeded=e=>e.target.result.createObjectStore('books');req.onsuccess=e=>resolve(e.target.result);req.onerror=e=>reject(e.target.error);});}
-    async function storeBlob(name,blob){const db=await openDB();return new Promise((resolve,reject)=>{const tx=db.transaction('books','readwrite');tx.objectStore('books').put(blob,name);tx.oncomplete=()=>resolve();tx.onerror=()=>reject(tx.error);});}
-    async function getBlob(name){const db=await openDB();return new Promise((resolve,reject)=>{const tx=db.transaction('books','readonly');const req=tx.objectStore('books').get(name);req.onsuccess=()=>resolve(req.result);req.onerror=()=>reject(req.error);});}
-
-    /* ===== عارض PDF داخل الموقع ===== */
-    let pdfDoc=null,pageNum=1,pageRendering=false,pageNumPending=null,scale=1.3;
-
-    async function openBook(){
-      const modal=document.getElementById('pdfModal');
-      const loading=document.getElementById('pdfLoading');
-      modal.classList.add('active');
-      loading.style.display='grid';
-      document.getElementById('pdfCanvas').style.display='none';
-
-      try{
-        let pdfUrl;
-        if(isApk){
-          // استخدم URL اعتراضية — التطبيق سيعترضها ويقدم الملف المحلي
-          pdfUrl=DaleeliNative.getPdfUrl(BOOK.fileName);
-        }else{
-          const blob=await getBlob(BOOK.fileName);
-          if(!blob){showToast('لم يتم العثور على الملف. حمّل الكتاب أولاً.','error');closePdf();return;}
-          pdfUrl=URL.createObjectURL(blob);
-        }
-
-        if(typeof pdfjsLib==='undefined'){
-          showToast('تعذّر تحميل عارض PDF. تحقق من الاتصال.','error');
-          closePdf();
-          return;
-        }
-
-        const loadingTask=pdfjsLib.getDocument({url:pdfUrl});
-        pdfDoc=await loadingTask.promise;
-        document.getElementById('totPages').textContent=pdfDoc.numPages;
-        pageNum=1;
-        loading.style.display='none';
-        document.getElementById('pdfCanvas').style.display='block';
-        renderPage(pageNum);
-      }catch(e){
-        showToast('تعذّر فتح الكتاب','error');
-        closePdf();
-      }
-    }
-
-    function renderPage(num){
-      if(!pdfDoc)return;
-      pageRendering=true;
-      pdfDoc.getPage(num).then(page=>{
-        const canvas=document.getElementById('pdfCanvas');
-        const ctx=canvas.getContext('2d');
-        const viewport=page.getViewport({scale:scale});
-        canvas.height=viewport.height;
-        canvas.width=viewport.width;
-        page.render({canvasContext:ctx,viewport:viewport}).promise.then(()=>{
-          pageRendering=false;
-          if(pageNumPending!==null){renderPage(pageNumPending);pageNumPending=null;}
-        });
-      });
-      document.getElementById('curPage').textContent=num;
-      document.getElementById('prevPage').disabled=(num<=1);
-      document.getElementById('nextPage').disabled=(pdfDoc&&num>=pdfDoc.numPages);
-    }
-
-    function queueRenderPage(num){if(pageRendering)pageNumPending=num;else renderPage(num);}
-    function prevPage(){if(pageNum<=1)return;pageNum--;queueRenderPage(pageNum);}
-    function nextPage(){if(!pdfDoc||pageNum>=pdfDoc.numPages)return;pageNum++;queueRenderPage(pageNum);}
-    function zoomIn(){scale=Math.min(scale+0.25,3);queueRenderPage(pageNum);}
-    function zoomOut(){scale=Math.max(scale-0.25,0.5);queueRenderPage(pageNum);}
-    function closePdf(){document.getElementById('pdfModal').classList.remove('active');pdfDoc=null;}
-
-    /* ===== التهيئة ===== */
-    async function initBook(){
-      try{
-        let downloaded=false;
-        if(isApk){
-          downloaded=DaleeliNative.isFileDownloaded(BOOK.fileName);
-        }else{
-          const blob=await getBlob(BOOK.fileName);
-          downloaded=!!blob;
-        }
-        if(downloaded){showDownloaded();return;}
-        const info=await getMediafireInfo();
-        BOOK.directUrl=info.directUrl;
-        BOOK.fileSize=info.fileSize;
-        if(info.fileSize){
-          const fs=document.getElementById('fileSize');
-          if(fs)fs.innerHTML='<i class="fa-solid fa-weight-hanging"></i> '+info.fileSize;
-        }
-      }catch(e){
-        const fs=document.getElementById('fileSize');
-        if(fs)fs.innerHTML='<i class="fa-solid fa-weight-hanging"></i> —';
-      }
-    }
-    initBook();
-  </script>
+// اختصار: لصق من الحافظة إن كانت متاحة
+async function pasteFromClipboard(){
+  try{
+    const t = await navigator.clipboard.readText();
+    if (t){ urlInput.value = t; startFetch(); }
+  } catch {
+    toast('المتصفح منع قراءة الحافظة — الصق يدوياً (Ctrl+V)', 'err');
+  }
+}
+</script>
 </body>
 </html>
